@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useRef, useLayoutEffect } from "react";
-import NeuralBackground from "@/components/ui/flow-field-background";
 import { MobileMenuOverlay } from "@/components/ui/mobile-nav";
 import { NavItem } from "@/components/ui/limelight-nav";
 import { Home as HomeIcon, Briefcase, Wrench, Users2, Phone, ChevronDown } from "lucide-react";
@@ -176,20 +175,8 @@ export function PageShell({ activeIndex, children }: PageShellProps) {
 
   return (
     <>
-      {/* Fixed global neural canvas */}
-      <div className="fixed inset-0 z-0 pointer-events-none">
-        <div className="absolute inset-0" style={{ backgroundColor: "#06080F" }} />
-        <div
-          className="absolute left-1/2 top-1/3 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[60vh] rounded-[50%] blur-[100px] pointer-events-none"
-          style={{
-            background: "radial-gradient(circle at 50% 50%, rgba(0,70,253,0.13) 0%, rgba(99,102,241,0.08) 45%, transparent 70%)",
-            animation: "global-aurora-breathe 10s ease-in-out infinite alternate",
-          }}
-        />
-        <div className="absolute inset-0 opacity-65">
-          <NeuralBackground color="#0046FD" trailOpacity={0.07} particleCount={480} speed={0.65} />
-        </div>
-      </div>
+      {/* Solid page background */}
+      <div className="fixed inset-0 z-0 pointer-events-none" style={{ backgroundColor: "#06080F" }} />
 
       <div className="relative z-10 w-full overflow-hidden">
         {/* Navbar */}

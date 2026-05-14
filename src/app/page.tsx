@@ -450,6 +450,9 @@ export default function Home() {
                 }}
                 minZoom={4}
                 maxZoom={14}
+                scrollZoom={false}
+                doubleClickZoom={false}
+                dragRotate={false}
               >
                 <MapMarker longitude={68.7808} latitude={38.5598}>
                   <MarkerContent>

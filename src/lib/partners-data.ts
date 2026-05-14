@@ -1,0 +1,17 @@
+export const PARTNER_LOGOS = [
+  { id: "alif",    src: "https://aliftech.tj/assets/Alif-6769eade.svg",                                    name: "Alif" },
+  { id: "gelos",   src: "https://aliftech.tj/assets/gelos-0d62bded.svg",                                   name: "Gelos.tj" },
+  { id: "somon",   src: "https://aliftech.tj/assets/Somon.tj-fbf1311e.svg",                                name: "Somon.tj" },
+  { id: "magnit",  src: "https://aliftech.tj/assets/Magnit.tj-84a7afb5.svg",                               name: "Magnit.tj" },
+  { id: "cmzi",    src: "https://aliftech.tj/assets/cmzi-69d86ba7.svg",                                    name: "CMZI" },
+  { id: "ism",     src: "https://aliftech.tj/assets/ism.tj-aaddb79c.svg",                                  name: "ISM.tj" },
+  { id: "koleso",  src: "https://aliftech.tj/assets/koleso-9ca89a45.svg",                                  name: "Koleso" },
+  { id: "tamosho", src: "https://aliftech.tj/assets/tamosho-ad54361c.svg",                                 name: "Tamosho" },
+  { id: "akika",   src: "https://aliftech.tj/assets/akika-5a51259c.svg",                                   name: "Akika" },
+  { id: "flo",     src: "https://aliftech.tj/assets/FLO-7eb93605.svg",                                     name: "FLO" },
+  { id: "paykar",  src: "https://aliftech.tj/assets/%D0%9F%D0%B0%D0%B9%D0%BA%D0%B0%D1%80-a96a0165.svg",  name: "Paykar" },
+  { id: "volna",   src: "https://aliftech.tj/assets/Volna-98b83b38.svg",                                   name: "Volna" },
+  { id: "arzanda", src: "https://aliftech.tj/assets/arzanda-e7bde2ac.svg",                                 name: "Arzanda" },
+  { id: "evar",    src: "https://aliftech.tj/assets/evar-64d94dc2.svg",                                    name: "Evar" },
+  { id: "qolin",   src: "https://aliftech.tj/assets/qolin-b926b4c1.svg",                                   name: "Qolin Service" },
+];

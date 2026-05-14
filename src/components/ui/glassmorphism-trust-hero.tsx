@@ -1,233 +1,230 @@
 "use client";
 
 import React from "react";
-import {
-  ArrowRight,
-  Play,
-  Target,
-  Crown,
-  Star,
-  Code2,
-  FileSearch,
-  Users,
-  CreditCard,
-  Layers,
-  Cpu,
-  Globe,
-  Database,
-  Smartphone,
-  Zap,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import { Typography } from "alif-ui";
 import NeuralBackground from "@/components/ui/flow-field-background";
+import { PARTNER_LOGOS } from "@/lib/partners-data";
 
-// --- ALIF TECH PRODUCTS & PARTNERS (replaces mock brands) ---
-const CLIENTS = [
-  { name: "Alif Audit", icon: FileSearch },
-  { name: "Freelance", icon: Users },
-  { name: "Alif Muhlat", icon: CreditCard },
-  { name: "JavaScript", icon: Code2 },
-  { name: "Golang", icon: Layers },
-  { name: "Mobile", icon: Smartphone },
-  { name: "DevOps", icon: Cpu },
-  { name: "Web Apps", icon: Globe },
-  { name: "Database", icon: Database },
-  { name: "AI / ML", icon: Zap },
-];
+const STATS = {
+  ru: [
+    { value: "25+",  label: "запущенных продуктов" },
+    { value: "5+",   label: "лет на рынке" },
+    { value: "250+", label: "специалистов в команде" },
+    { value: "150+", label: "компаний-партнёров" },
+  ],
+  en: [
+    { value: "25+",  label: "products launched" },
+    { value: "5+",   label: "years on the market" },
+    { value: "250+", label: "team specialists" },
+    { value: "150+", label: "partner companies" },
+  ],
+};
 
-// --- SUB-COMPONENTS ---
-const StatItem = ({ value, label }: { value: string; label: string }) => (
-  <div className="flex flex-col items-center justify-center transition-transform hover:-translate-y-1 cursor-default">
-    <span className="text-xl font-bold text-white sm:text-2xl">{value}</span>
-    <span className="text-[10px] uppercase tracking-wider text-zinc-500 font-medium sm:text-xs">{label}</span>
-  </div>
-);
-
-// --- MAIN COMPONENT ---
 export default function HeroSection({ lang = "ru" }: { lang?: "ru" | "en" }) {
+  const stats = STATS[lang];
+
   return (
-    <div className="relative w-full text-white overflow-hidden font-sans dark-section" style={{ backgroundColor: "#09090b" }}>
-      {/*
-        SCOPED ANIMATIONS
-      */}
+    <section
+      className="relative w-full overflow-hidden font-sans dark-section"
+      style={{ backgroundColor: "#06080F" }}
+    >
       <style>{`
-        @keyframes fadeSlideIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
+        @keyframes hero-rise {
+          from { opacity: 0; transform: translateY(16px); }
+          to   { opacity: 1; transform: translateY(0); }
         }
-        @keyframes marquee {
+        @keyframes hero-marquee {
           from { transform: translateX(0); }
-          to { transform: translateX(-50%); }
+          to   { transform: translateX(-50%); }
         }
-        .animate-fade-in {
-          animation: fadeSlideIn 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        .animate-marquee {
-          animation: marquee 40s linear infinite;
-        }
-        .delay-100 { animation-delay: 0.1s; }
-        .delay-200 { animation-delay: 0.2s; }
-        .delay-300 { animation-delay: 0.3s; }
-        .delay-400 { animation-delay: 0.4s; }
-        .delay-500 { animation-delay: 0.5s; }
+        .hero-rise { animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+        .hero-d1 { animation-delay: 0.05s; }
+        .hero-d2 { animation-delay: 0.15s; }
+        .hero-d3 { animation-delay: 0.30s; }
+        .hero-d4 { animation-delay: 0.45s; }
+        .hero-d5 { animation-delay: 0.60s; }
+        .hero-d6 { animation-delay: 0.80s; }
+        .hero-marquee { animation: hero-marquee 50s linear infinite; }
       `}</style>
 
-      {/* Background — Neural particle flow field */}
+      {/* Neural background */}
       <div
-        className="absolute inset-0 z-0 opacity-60"
+        className="absolute inset-0 z-0 opacity-50"
         style={{
-          maskImage: "linear-gradient(180deg, transparent, black 10%, black 75%, transparent)",
-          WebkitMaskImage: "linear-gradient(180deg, transparent, black 10%, black 75%, transparent)",
+          maskImage: "linear-gradient(180deg, transparent, black 12%, black 78%, transparent)",
+          WebkitMaskImage: "linear-gradient(180deg, transparent, black 12%, black 78%, transparent)",
         }}
       >
-        <NeuralBackground
-          color="#0046FD"
-          trailOpacity={0.08}
-          particleCount={200}
-          speed={0.8}
-        />
+        <NeuralBackground color="#0046FD" trailOpacity={0.06} particleCount={180} speed={0.6} />
       </div>
 
-      <div className="relative z-10 pt-20 pb-16 md:pt-24 md:pb-24" style={{ width: "85%", maxWidth: "1400px", margin: "0 auto" }}>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 items-start">
+      {/* Subtle radial highlight */}
+      <div
+        aria-hidden
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[700px] pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse at center top, rgba(0,70,253,0.18), transparent 60%)",
+        }}
+      />
 
-          {/* --- LEFT COLUMN --- */}
-          <div className="lg:col-span-7 flex flex-col justify-center space-y-8 pt-4">
-
-            {/* Badge */}
-            <div className="animate-fade-in delay-100">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 backdrop-blur-md transition-colors hover:bg-white/10">
-                <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
-                  {lang === "ru" ? "IT-компания полного цикла" : "Innovative IT solutions"}
-                  <Star className="w-3.5 h-3.5 text-[#80AAFF] fill-[#80AAFF]" />
-                </span>
-              </div>
-            </div>
-
-            {/* Heading */}
-            <h1
-              className="animate-fade-in delay-200 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-medium tracking-tighter leading-[0.92]"
-              style={{
-                maskImage: "linear-gradient(180deg, black 0%, black 90%, rgba(0,0,0,0.6) 100%)",
-                WebkitMaskImage: "linear-gradient(180deg, black 0%, black 90%, rgba(0,0,0,0.6) 100%)"
-              }}
-            >
-              {lang === "ru" ? <>Делаем цифровые<br /></> : <>Where<br /></>}
-              <span className="bg-gradient-to-br from-white via-[#c8daff] to-[#80AAFF] bg-clip-text text-transparent">
-                {lang === "ru" ? "продукты," : "values meet"}
-              </span><br />
-              {lang === "ru" ? <>которыми пользуются<br />миллионы</> : "technology"}
-            </h1>
-
-            {/* Description */}
-            <p className="animate-fade-in delay-300 max-w-xl text-lg text-zinc-400 leading-relaxed">
-              {lang === "ru"
-                ? "Разрабатываем SaaS, заказное ПО и увеличиваем команду."
-                : "We believe in unconventional thinking and build every product to maximise your business."}
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="animate-fade-in delay-400 flex flex-col sm:flex-row gap-4">
-              <a href="/contacts" className="group inline-flex items-center justify-center gap-2 rounded-full bg-white px-8 py-4 text-sm font-semibold text-zinc-950 transition-all hover:scale-[1.02] hover:bg-zinc-200 active:scale-[0.98]">
-                {lang === "ru" ? "Связаться с нами" : "Contact us"}
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </a>
-
-              <a href="/portfolio" className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10 hover:border-white/20">
-                <Play className="w-4 h-4 fill-current" />
-                {lang === "ru" ? "Наши продукты" : "Our products"}
-              </a>
-            </div>
+      <div
+        className="relative z-10 pt-24 pb-8 md:pt-28 md:pb-10"
+        style={{ width: "85%", maxWidth: "1400px", margin: "0 auto" }}
+      >
+        {/* Badge */}
+        <div className="hero-rise hero-d1">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/[0.08] bg-white/[0.04] px-3.5 py-1.5 backdrop-blur-sm">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-[#0046FD] opacity-60 animate-ping" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#0046FD]" />
+            </span>
+            <span className="text-[11px] font-medium tracking-wide text-zinc-300">
+              {lang === "ru" ? "IT-компания полного цикла" : "Full-cycle IT company"}
+            </span>
           </div>
+        </div>
 
-          {/* --- RIGHT COLUMN --- */}
-          <div className="lg:col-span-5 space-y-6 lg:mt-12">
+        {/* H1 */}
+        <h1
+          className="hero-rise hero-d2 mt-6 text-white font-medium tracking-tighter leading-[0.95] text-4xl sm:text-5xl md:text-6xl lg:text-7xl max-w-[18ch]"
+          style={{
+            maskImage: "linear-gradient(180deg, black 0%, black 92%, rgba(0,0,0,0.7) 100%)",
+            WebkitMaskImage: "linear-gradient(180deg, black 0%, black 92%, rgba(0,0,0,0.7) 100%)",
+          }}
+        >
+          {lang === "ru" ? (
+            <>
+              Делаем цифровые{" "}
+              <span className="bg-gradient-to-br from-white via-[#c8daff] to-[#80AAFF] bg-clip-text text-transparent">
+                продукты,
+              </span>
+              <br />
+              которыми пользуются{" "}
+              <span className="bg-gradient-to-br from-white via-[#c8daff] to-[#80AAFF] bg-clip-text text-transparent">
+                миллионы
+              </span>
+            </>
+          ) : (
+            <>
+              We build digital{" "}
+              <span className="bg-gradient-to-br from-white via-[#c8daff] to-[#80AAFF] bg-clip-text text-transparent">
+                products
+              </span>
+              <br />
+              used by{" "}
+              <span className="bg-gradient-to-br from-white via-[#c8daff] to-[#80AAFF] bg-clip-text text-transparent">
+                millions
+              </span>
+            </>
+          )}
+        </h1>
 
-            {/* Stats Card */}
-            <div className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl shadow-2xl">
-              {/* Card Glow Effect */}
-              <div className="absolute top-0 right-0 -mr-16 -mt-16 h-64 w-64 rounded-full bg-white/5 blur-3xl pointer-events-none" />
+        {/* Subtitle */}
+        <Typography
+          variant="body"
+          size="l"
+          weight="regular"
+          element="p"
+          className="hero-rise hero-d3 mt-5 max-w-xl text-zinc-400"
+        >
+          {lang === "ru"
+            ? "Разрабатываем SaaS, заказное ПО и увеличиваем команду."
+            : "We build SaaS, custom software and scale your team."}
+        </Typography>
 
-              <div className="relative z-10">
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
-                    <Target className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold tracking-tight text-white">25+</div>
-                    <div className="text-sm text-zinc-400">{lang === "ru" ? "запущенных продуктов" : "IT products launched"}</div>
-                  </div>
-                </div>
+        {/* CTAs */}
+        <div className="hero-rise hero-d4 mt-8 flex flex-wrap gap-3">
+          <a
+            href="/contacts"
+            className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 transition-all hover:bg-zinc-100"
+          >
+            {lang === "ru" ? "Связаться с нами" : "Contact us"}
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+          <a
+            href="/portfolio"
+            className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-white/[0.03] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/[0.07] hover:border-white/[0.2]"
+          >
+            {lang === "ru" ? "Наши продукты" : "Our products"}
+          </a>
+        </div>
 
-                {/* Progress Bar — team satisfaction */}
-                <div className="space-y-3 mb-8">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-zinc-400">{lang === "ru" ? "98% клиентов возвращаются" : "Client satisfaction"}</span>
-                    <span className="text-white font-medium">98%</span>
-                  </div>
-                  <div className="h-2 w-full overflow-hidden rounded-full bg-zinc-800/50">
-                    <div className="h-full w-[98%] rounded-full bg-gradient-to-r from-white to-zinc-400" />
-                  </div>
-                </div>
-
-                <div className="h-px w-full bg-white/10 mb-6" />
-
-                {/* Mini Stats Grid — Alif Tech real data */}
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <StatItem value="5" label={lang === "ru" ? "Более 5 лет на рынке" : "Years"} />
-                  <div className="w-px h-full bg-white/10 mx-auto" />
-                  <StatItem value="250+" label={lang === "ru" ? "Более 250 специалистов" : "Employees"} />
-                  <div className="w-px h-full bg-white/10 mx-auto" />
-                  <StatItem value="150+" label={lang === "ru" ? "Более 150 партнеров" : "Developers"} />
-                </div>
-
-                {/* Tag Pills */}
-                <div className="mt-8 flex flex-wrap gap-2">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-300">
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                    </span>
-                    {lang === "ru" ? "АКТИВНЫ" : "ACTIVE"}
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-zinc-300">
-                    <Crown className="w-3 h-3 text-[#80AAFF]" />
-                    {lang === "ru" ? "ТАДЖИКИСТАН · УЗБЕКИСТАН" : "TAJIKISTAN · UZBEKISTAN"}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Marquee Card — Alif Tech products & tech stack */}
-            <div className="animate-fade-in delay-500 relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 py-8 backdrop-blur-xl">
-              <h3 className="mb-6 px-8 text-sm font-medium text-zinc-400">{lang === "ru" ? "Наши продукты и технологии" : "Our products & technologies"}</h3>
-
-              <div
-                className="relative flex overflow-hidden"
-                style={{
-                  maskImage: "linear-gradient(to right, transparent, black 20%, black 80%, transparent)",
-                  WebkitMaskImage: "linear-gradient(to right, transparent, black 20%, black 80%, transparent)"
-                }}
+        {/* Stats row */}
+        <div className="hero-rise hero-d5 mt-10 md:mt-12 grid grid-cols-2 md:grid-cols-4 gap-y-6 border-t border-white/[0.06] pt-6">
+          {stats.map((s, i) => (
+            <div
+              key={s.value}
+              className={`flex flex-col gap-1.5 ${
+                i < 3 ? "md:border-r md:border-white/[0.06]" : ""
+              } md:pr-6`}
+            >
+              <Typography
+                variant="display"
+                size="s"
+                weight="medium"
+                element="span"
+                className="text-white"
               >
-                <div className="animate-marquee flex gap-12 whitespace-nowrap px-4">
-                  {[...CLIENTS, ...CLIENTS, ...CLIENTS].map((client, i) => (
-                    <div
-                      key={i}
-                      className="flex items-center gap-2 opacity-50 transition-all hover:opacity-100 hover:scale-105 cursor-default grayscale hover:grayscale-0"
-                    >
-                      <client.icon className="h-6 w-6 text-white" />
-                      <span className="text-lg font-bold text-white tracking-tight">
-                        {client.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                {s.value}
+              </Typography>
+              <Typography
+                variant="description"
+                size="s"
+                weight="regular"
+                element="span"
+                className="text-zinc-500"
+              >
+                {s.label}
+              </Typography>
             </div>
+          ))}
+        </div>
+      </div>
 
+      {/* Partner logos strip */}
+      <div className="hero-rise hero-d6 relative z-10 border-t border-white/[0.05] pb-8 pt-6">
+        <Typography
+          variant="description"
+          size="s"
+          weight="medium"
+          element="p"
+          className="text-center uppercase tracking-[0.2em] text-zinc-600 mb-4"
+        >
+          {lang === "ru" ? "Нам доверяют" : "Trusted by"}
+        </Typography>
+        <div
+          className="relative overflow-hidden"
+          style={{
+            maskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+            WebkitMaskImage:
+              "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
+          }}
+        >
+          <div className="hero-marquee flex w-max items-center gap-14 px-4">
+            {[...PARTNER_LOGOS, ...PARTNER_LOGOS, ...PARTNER_LOGOS].map(
+              ({ id, src, name }, i) => (
+                <div
+                  key={`${id}-${i}`}
+                  className="flex-shrink-0 grayscale opacity-40 hover:opacity-90 hover:grayscale-0 transition-all duration-300"
+                >
+                  <Image
+                    src={src}
+                    alt={name}
+                    width={110}
+                    height={32}
+                    className="h-7 max-w-[110px] object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              )
+            )}
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
