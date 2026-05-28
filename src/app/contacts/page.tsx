@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PageShell } from "@/components/ui/page-shell";
-import { CinematicFooter } from "@/components/ui/motion-footer";
+import { Footer } from "@/components/blocks/footer";
 
 const OFFICES = {
   ru: [
@@ -218,7 +218,7 @@ export default function Contacts() {
               </div>
             </div>
 
-            <CinematicFooter lang={lang} />
+            <Footer />
           </>
         );
       }}

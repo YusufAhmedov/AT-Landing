@@ -1,7 +1,7 @@
 "use client";
 
 import { PageShell } from "@/components/ui/page-shell";
-import { CinematicFooter } from "@/components/ui/motion-footer";
+import { Footer } from "@/components/blocks/footer";
 import Image from "next/image";
 
 const PRODUCTS = {
@@ -354,7 +354,7 @@ export default function SaasPage() {
               </div>
             </section>
 
-            <CinematicFooter lang={lang} />
+            <Footer />
           </>
         );
       }}

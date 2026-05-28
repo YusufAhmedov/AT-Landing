@@ -1,7 +1,7 @@
 "use client";
 
 import { PageShell } from "@/components/ui/page-shell";
-import { CinematicFooter } from "@/components/ui/motion-footer";
+import { Footer } from "@/components/blocks/footer";
 import Image from "next/image";
 
 /* ─────────────────────────────────────────────
@@ -482,7 +482,7 @@ export default function OutstaffingPage() {
               </div>
             </section>
 
-            <CinematicFooter lang={lang} />
+            <Footer />
           </>
         );
       }}
