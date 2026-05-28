@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import HeroSection from "@/components/ui/glassmorphism-trust-hero";
 import { PageShell } from "@/components/ui/page-shell";
-import { CinematicFooter } from "@/components/ui/motion-footer";
+import { Footer } from "@/components/blocks/footer";
 
 import { Map, MapMarker, MarkerContent, MarkerPopup, MapControls } from "@/components/ui/map";
 import Image from "next/image";
@@ -571,7 +571,7 @@ export default function Home() {
       </section>
 
       {/* ── CINEMATIC FOOTER ── */}
-      <CinematicFooter lang={lang} />
+      <Footer />
     </>
     );
     }}

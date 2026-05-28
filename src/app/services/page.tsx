@@ -1,7 +1,7 @@
 "use client";
 
 import { PageShell } from "@/components/ui/page-shell";
-import { CinematicFooter } from "@/components/ui/motion-footer";
+import { Footer } from "@/components/blocks/footer";
 import { SPECIALTY_SERVICES } from "@/lib/services-data";
 
 const T = {
@@ -92,7 +92,7 @@ export default function Services() {
               </div>
             </section>
 
-            <CinematicFooter lang={lang} />
+            <Footer />
           </>
         );
       }}
